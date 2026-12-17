@@ -1,5 +1,7 @@
 # Essay Manager
 
+[Open Essay Manager](https://pocket-reading-room.roancastle1.chatgpt.site/)
+
 Essay Manager turns a bibliography into a local reading library. Paste citations or import RIS, BibTeX, CSL JSON, text, or a PDF bibliography. Verify suggested publication matches and follow publisher or open-access links. Save an open PDF when its host permits browser downloads, or attach a PDF you already have.
 
 - Search citations and page text in saved PDFs. English OCR runs locally on scanned image pages.
