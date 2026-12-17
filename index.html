@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find sources from a bibliography, search PDFs on your device, and export annotated citations.">
+  <meta name="referrer" content="no-referrer">
+  <title>Essay Manager</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="#library"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Essay Manager</a>
+    <nav aria-label="Sections"><a data-view="library" href="#library">Library</a><a data-view="bibliography" href="#bibliography">Bibliography</a><a data-view="definitions" href="#definitions">Definitions</a></nav>
+    <button class="rewards" type="button" id="reward-button" aria-haspopup="dialog"><span class="star-shape" id="star-icon" aria-hidden="true">★</span><span id="star-count">0</span><span class="heart-shape" id="heart-icon" aria-hidden="true">♥</span><span id="heart-count">0</span></button>
+  </header>
+  <main class="shell" id="main">
+    <p id="storage-error" class="error" role="alert" hidden></p>
+    <section id="view-library" aria-labelledby="library-heading">
+      <div class="hero library-hero">
+        <div><h1 id="library-heading">Your sources.<br>In one reading room.</h1><p>Import a bibliography to find papers, search saved PDFs, and keep track of your reading.</p></div>
+        <div class="import-panel"><h2>Import citations</h2><p>Paste a bibliography or import RIS, BibTeX, CSL JSON, text, or a bibliography PDF.</p>
+          <div class="actions"><button class="primary" type="button" id="paste-open">Paste citations</button><label class="file-button" for="import-file">Choose file</label><input class="sr-only" type="file" id="import-file" accept=".ris,.bib,.json,.txt,.pdf,application/pdf,text/plain"></div>
+          <p class="privacy-note">Your PDFs, reading progress, and notes are saved in this browser.</p>
+        </div>
+      </div>
+      <div id="library-panel" hidden>
+        <div class="library-overview"><div class="metrics" id="metrics" aria-label="Library counts"></div>
+          <button type="button" id="find-all" class="primary">Find PDF links</button><button type="button" id="save-open" class="outline" disabled>Save open PDFs on this device</button>
+        </div>
+        <p class="lookup-note">Link lookup shares citation text or DOIs with public scholarly indexes. PDFs and notes stay on your device.</p>
+        <form id="search-form" class="search">
+          <label class="sr-only" for="query">Search citations and saved PDFs</label><span class="search-dot" aria-hidden="true"></span>
+          <input id="query" type="search" placeholder="Search citations and saved PDFs" autocomplete="off">
+          <label class="sr-only" for="status-filter">Reading filter</label><select id="status-filter"><option value="all">All readings</option><option value="saved">PDF saved</option><option value="needed">PDF needed</option><option value="unread">Unread</option><option value="read">Read</option></select>
+        </form>
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        <div id="results" class="results"></div>
+        <div class="paging"><button id="more-papers" class="outline" type="button" hidden>Show more readings</button></div>
+      </div>
+    </section>
+    <section id="view-bibliography" aria-labelledby="bib-heading" hidden>
+      <div class="hero"><div><h1 id="bib-heading">Bibliography</h1><p>Select citations, add your annotations, and export a references or works cited list.</p></div></div>
+      <div class="bib-tools"><div class="bib-formats"><label>Style<select data-bib="style"></select></label>
+        <label>File format<select data-bib="format"><option value="rtf">Word-compatible RTF</option><option value="txt">Plain text</option><option value="html">HTML document</option><option value="ris">RIS · Zotero, EndNote, Mendeley</option><option value="bib">BibTeX</option><option value="json">CSL JSON</option></select></label>
+        <label class="bib-check"><input type="checkbox" data-bib="annotations">Include annotations</label></div>
+        <div class="actions"><button class="outline" type="button" data-bib="copy" disabled>Copy</button><button class="primary" type="button" data-bib="export" disabled>Export bibliography</button></div></div>
+      <div class="bib-filter"><label class="sr-only" for="bib-query">Find a citation</label><input id="bib-query" type="search" data-bib="query" placeholder="Find a citation" autocomplete="off"><label class="bib-check"><input type="checkbox" data-bib="selected-only">Selected only</label></div>
+      <div class="bib-selection"><span data-bib="count" role="status"></span><button class="subtle" type="button" data-bib="choose-all">Select all</button><button class="subtle" type="button" data-bib="choose-none">Clear selection</button></div>
+      <p class="bib-focus" data-bib="focus" hidden><a href="#bibliography">Return to the full bibliography</a></p>
+      <p class="bib-status" data-bib="status" role="status"></p><ul class="bib-list" data-bib="list"></ul>
+      <div class="paging"><button class="outline" type="button" data-bib="more" hidden>Show more citations</button></div>
+    </section>
+    <section id="view-definitions" aria-labelledby="defs-heading" hidden>
+      <div class="hero"><div><h1 id="defs-heading">Definitions</h1><p>Find acronym expansions and definitions in your saved readings. Open the source page to check the context.</p></div></div>
+      <div class="definition-filter"><label class="sr-only" for="def-query">Find a term or acronym</label><input type="search" data-def="query" id="def-query" placeholder="Find a term or acronym" autocomplete="off"><label class="sr-only" for="def-type">Definition type</label><select id="def-type" data-def="kind"><option value="">All definitions</option><option value="term">Terms</option><option value="acronym">Acronyms</option></select></div>
+      <div class="definition-count" data-def="count" aria-live="polite"></div><p class="definition-status" data-def="status" role="status"></p><div class="definition-grid" data-def="results"></div>
+      <div class="paging"><button type="button" class="outline" data-def="more" hidden>Show more definitions</button></div>
+    </section>
+    <footer><span>Essay Manager</span><a href="https://github.com/heyvian/essay-manager" target="_blank" rel="noopener noreferrer">Source code</a></footer>
+  </main>
+  <dialog id="paste-dialog" aria-labelledby="paste-heading"><div class="dialog-head"><h2 id="paste-heading">Paste citations</h2><form method="dialog"><button class="outline" type="submit">Close</button></form></div><form id="paste-form"><label for="paste-citations">Bibliography text</label><textarea id="paste-citations" rows="10" required placeholder="Paste one citation per line, or paste RIS, BibTeX, CSL JSON, or DOIs."></textarea><button type="submit" class="primary">Import citations</button></form></dialog>
+  <dialog id="rewards-dialog" aria-labelledby="reward-heading"><div class="dialog-head"><h2 id="reward-heading">Your reading rewards</h2><form method="dialog"><button class="outline" type="submit">Close</button></form></div><p id="stars-caption"></p><p id="star-empty">Read a paper to earn a gold star.</p><ol class="star-list" id="star-list"></ol><h3>Annotation hearts</h3><p id="heart-empty">Save an annotation to earn a pink heart.</p><ol class="star-list heart-list" id="heart-list"></ol></dialog>
+  <input type="file" id="attach-pdf" accept=".pdf,application/pdf" hidden>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

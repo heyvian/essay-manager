@@ -1,0 +1,1 @@
+{"name":"essay-manager","private":true,"type":"module","scripts":{"check":"node --check app.js && node --check references.js && node --check resolver.js && node --check local-store.js && node --check pdf-local.js && node --check bibliography.js && node --check definitions.js && node --check rewards.js"}}
